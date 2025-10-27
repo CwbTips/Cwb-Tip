@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cwb Tips — Daily Free Odds</title>
+<meta name="description" content="Cwb Tips — Your daily source of winning insights. Join our Telegram for full access."/>
+<style>
+  :root{
+    --bg1:#072b4b; /* deep blue */
+    --bg2:#77071a; /* royal red */
+    --card:#ffffff;
+    --muted:#b8c0c6;
+    --success:#2aa84f;
+    --danger:#e74c3c;
+    --pending:#6c757d;
+    --glass: rgba(255,255,255,0.04);
+    --max-width:920px;
+  }
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; color:#fff; -webkit-font-smoothing:antialiased;}
+  body{
+    background: linear-gradient(135deg,var(--bg1) 0%, #12385e 30%, #5a122a 70%, var(--bg2) 100%);
+    background-attachment: fixed;
+  }
+  .wrap{max-width:var(--max-width);margin:0 auto;padding:16px;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:8px 0;}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{
+    width:48px;height:48px;border-radius:10px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.12),rgba(255,255,255,0.03));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px;box-shadow:0 6px 22px rgba(0,0,0,0.35);
+  }
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+  .topbtn{background:linear-gradient(90deg,#6f2bdc,#b32b9f);border:none;padding:10px 12px;border-radius:10px;color:#fff;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.35);text-decoration:none}
+  main{margin-top:8px;}
+  .hero{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.45));box-shadow:0 10px 30px rgba(0,0,0,0.45);display:block}
+  .hero h2{margin:0 0 6px;font-size:22px;line-height:1.05}
+  .hero p{margin:0 0 12px;color:var(--muted)}
+  .buttons{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  @media(min-width:560px){ .buttons{grid-template-columns:repeat(2,1fr)} .hero h2{font-size:26px}}
+  .btn{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--card);color:#111;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.22)}
+  .btn svg{width:20px;height:20px;flex:0 0 20px;opacity:0.95}
+  .btn.telegram{background:#1283c9;color:#fff}
+  .btn.chat{background:#25d366;color:#fff}
+  .btn.white{background:#fff;color:#111}
+  .btn.vip{background:linear-gradient(90deg,#6f2bdc,#b32b9f);color:#fff}
+  .section{margin-top:16px;background:var(--glass);padding:12px;border-radius:12px}
+  .section h3{margin:0 0 8px}
+  form.row{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center}
+  .form-control{padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:#fff}
+  .form-control::placeholder{color:rgba(255,255,255,0.6)}
+  .small{font-size:13px;color:var(--muted);margin-top:6px}
+  .addBtn{padding:10px;border-radius:8px;border:0;background:#1f9ddf;color:#fff;font-weight:800}
+  .list{margin-top:12px;display:grid;gap:10px}
+  .item{display:flex;flex-direction:column;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03)}
+  .item .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .badge{padding:6px 8px;border-radius:999px;font-weight:800;font-size:13px}
+  .badge.pending{background:var(--pending);color:#fff}
+  .badge.win{background:var(--success);color:#fff}
+  .badge.lost{background:var(--danger);color:#fff}
+  .controls{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .tiny{padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.04);color:#fff;font-weight:800}
+  .muted{color:var(--muted);font-size:13px}
+  footer{margin:18px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+  .settingsPanel{position:fixed;right:12px;bottom:12px;background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);padding:10px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+  .settingsPanel button{border:0;background:transparent;color:#fff;font-weight:700}
+  .hidden{display:none}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  .exportBox{width:100%;height:120px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.03);color:#fff;border:1px dashed rgba(255,255,255,0.06)}
+  .dateFilter{display:flex;gap:8px;align-items:center}
+  .sep{height:1px;background:rgba(255,255,255,0.04);margin:12px 0;border-radius:2px}
+  .calendarRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .calDay{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);font-weight:700}
+  .locked{opacity:0.95}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">CWB</div>
+      <div>
+        <h1>Cwb Tips</h1>
+        <div class="muted" style="font-size:13px">Daily free odds & VIP access</div>
+      </div>
+    </div>
+    <div>
+      <!-- Top join button (set link in Settings) -->
+      <a id="topJoinBtn" class="topbtn" href="#" target="_blank" rel="noopener">Join Telegram</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Welcome to Cwb Tips — Your daily source of winning insights.</h2>
+      <p class="muted">Add daily free odds below. You (only) can mark results and keep a 14-day local history on your phone.</p>
+
+      <div class="buttons" style="margin-top:12px">
+        <a id="joinBtn" class="btn telegram" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4L4 11.2L9.2 13.2L10.9 19L13.7 12.1L20 4Z" fill="currentColor"/></svg>
+          Join us on Telegram
+        </a>
+
+        <a id="chatBtn" class="btn chat" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM8.2 11.6l7.6-2.4-7.6 2.4z" fill="currentColor"/></svg>
+          Chat us now
+        </a>
+
+        <a id="vipInfoBtn" class="btn white" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z" fill="currentColor"/></svg>
+          VIP Packages
+        </a>
+
+        <a id="cwbVipBtn" class="btn vip locked" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z" fill="currentColor"/></svg>
+          Cwb Vip (Locked)
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="dailySection">
+      <h3>🎯 Free Daily Odds</h3>
+
+      <div class="dateFilter">
+        <label class="muted" for="filterDate">View date:</label>
+        <input id="filterDate" type="date" class="form-control" style="max-width:170px"/>
+        <button id="todayBtn" class="tiny">Today</button>
+        <div style="flex:1"></div>
+        <button id="openAdd" class="tiny">+ Add Tip</button>
+      </div>
+
+      <div id="addForm" class="hidden" style="margin-top:10px">
+        <form id="tipForm" onsubmit="return false;">
+          <div style="display:grid;gap:8px">
+            <input id="matchText" class="form-control" placeholder="Match (e.g. Team A vs Team B)"/>
+            <div style="display:flex;gap:8px">
+              <input id="tipText" class="form-control" placeholder="Tip (e.g. 1X, Over 2.5, BTTS)"/>
+              <input id="oddText" class="form-control" placeholder="Odds (e.g. 2.10)" style="max-width:120px"/>
+              <input id="timeText" class="form-control" placeholder="Kickoff time (optional)" style="max-width:130px"/>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <label class="muted" for="dateText">Date:</label>
+              <input id="dateText" type="date" class="form-control" style="max-width:170px"/>
+              <select id="statusDefault" class="form-control" style="max-width:140px">
+                <option value="pending">Pending</option>
+                <option value="win">Win</option>
+                <option value="lost">Lost</option>
+              </select>
+              <button id="addTipBtn" class="addBtn">Add Tip</button>
+            </div>
+            <div class="note">Tip: Fill match, tip, odds and choose the date. You can update status later as results come in.</div>
+          </div>
+        </form>
+      </div>
+
+      <div class="sep"></div>
+
+      <div id="listWrap">
+        <div id="tipsList" class="list"></div>
+        <div id="noTips" class="muted" style="padding:12px">No tips for this date yet.</div>
+      </div>
+
+      <div style="margin-top:12px" class="note">
+        History: the site keeps entries for the last <strong>14 days</strong> locally in your browser. Older items are hidden but exportable in Settings.
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="muted">Quick calendar (tap a date to view):</div>
+        <div id="calendar" class="calendarRow"></div>
+      </div>
+    </section>
+
+    <section class="section" id="historySection" style="margin-top:14px">
+      <h3>History & Export</h3>
+      <div class="muted">Export or import stored tips. Use export before clearing old items.</div>
+      <div style="margin-top:8px;display:grid;gap:8px">
+        <textarea id="exportArea" class="exportBox" readonly placeholder="Exported JSON appears here"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="exportBtn" class="tiny">Show Export</button>
+          <button id="downloadBtn" class="tiny">Download JSON</button>
+          <button id="clearOldBtn" class="tiny">Clear Older than 30 days</button>
+          <button id="pickImport" class="tiny">Import JSON</button>
+          <input id="importInput" type="file" accept=".json" style="display:none"/>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Cwb Tips — Made for mobile. Edit links and VIP passcode in Settings.
+    </footer>
+  </main>
+</div>
+
+<!-- Floating settings -->
+<div class="settingsPanel" id="settingsPanel" title="Settings">
+  <button id="openSettingsBtn">⚙️ Settings</button>
+</div>
+
+<!-- Settings modal -->
+<div id="settingsModal" class="hidden" style="position:fixed;left:12px;right:12px;top:10%;background:rgba(0,0,0,0.66);padding:12px;border-radius:12px;color:#fff;z-index:60">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <strong>Settings & Admin</strong>
+    <div>
+      <button id="closeSettings" class="tiny">Close</button>
+    </div>
+  </div>
+
+  <div style="margin-top:8px" class="muted">Admin access is protected by a passcode saved locally. Set one, then Unlock to change links or export data.</div>
+
+  <div style="margin-top:10px;display:grid;gap:8px">
+    <div style="display:flex;gap:8px">
+      <input id="passSet" class="form-control" placeholder="Set admin passcode (save locally)"/>
+      <button id="savePass" class="tiny">Set</button>
+      <button id="unlockBtn" class="tiny">Unlock</button>
+    </div>
+
+    <div id="adminArea" class="hidden" style="display:grid;gap:8px;margin-top:6px">
+      <label class="muted">Top Join Telegram link (header):</label>
+      <input id="topLink" class="form-control" placeholder="https://t.me/yourchannel"/>
+
+      <label class="muted">Join button link:</label>
+      <input id="joinLink" class="form-control" placeholder="https://t.me/yourchannel"/>
+
+      <label class="muted">Chat link (WhatsApp or t.me):</label>
+      <input id="chatLink" class="form-control" placeholder="https://wa.me/..." />
+
+      <label class="muted">VIP packages info link (optional):</label>
+      <input id="vipInfoLink" class="form-control" placeholder="https://yourpay.or/info" />
+
+      <label class="muted">Cwb Vip invite link (private):</label>
+      <input id="vipInvite" class="form-control" placeholder="https://t.me/joinchat/..." />
+
+      <label class="muted">VIP passcode (buyers will use to unlock):</label>
+      <input id="vipPass" class="form-control" placeholder="e.g. vip123" />
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="saveLinks" class="tiny">Save Links</button>
+        <button id="showAll" class="tiny">Show all stored tips</button>
+        <button id="clearAll" class="tiny">Clear ALL data</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="exportAll" class="tiny">Export (to box)</button>
+        <button id="downloadAll" class="tiny">Download JSON</button>
+        <input id="importInputAdmin" type="file" accept=".json" style="display:none"/>
+        <button id="pickImportAdmin" class="tiny">Pick JSON to import</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* Cwb Tips — single-file client app (local storage)
+   Data saved under key "cwb_tips_data_v1"
+   Keeps visible history for last 14 days (local)
+*/
+const STORAGE_KEY = 'cwb_tips_data_v1';
+const KEEP_DAYS = 14; // visible days default
+
+function readData(){ try{ const raw = localStorage.getItem(STORAGE_KEY); if(!raw) return { links:{}, vipPass:'', passcode:'', tips:[] }; return JSON.parse(raw);}catch(e){console.error(e); return { links:{}, vipPass:'', passcode:'', tips:[] };}}
+function saveData(d){ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function todayISO(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function uid(){ return 'id'+Math.random().toString(36).slice(2,9); }
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let DATA = readData();
+if(!DATA.tips) DATA.tips = [];
+saveData(DATA);
+
+// DOM
+const filterDate = document.getElementById('filterDate');
+const tipsList = document.getElementById('tipsList');
+const noTips = document.getElementById('noTips');
+const dateText = document.getElementById('dateText');
+const matchText = document.getElementById('matchText');
+const tipText = document.getElementById('tipText');
+const oddText = document.getElementById('oddText');
+const timeText = document.getElementById('timeText');
+const addTipBtn = document.getElementById('addTipBtn');
+const openAdd = document.getElementById('openAdd');
+const addForm = document.getElementById('addForm');
+const statusDefault = document.getElementById('statusDefault');
+
+const topJoinBtn = document.getElementById('topJoinBtn');
+const joinBtn = document.getElementById('joinBtn');
+const chatBtn = document.getElementById('chatBtn');
+const vipInfoBtn = document.getElementById('vipInfoBtn');
+const cwbVipBtn = document.getElementById('cwbVipBtn');
+
+const exportArea = document.getElementById('exportArea');
+const exportBtn = document.getElementById('exportBtn');
+const importBtn = document.getElementById('importBtn');
+const clearOldBtn = document.getElementById('clearOldBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const todayBtn = document.getElementById('todayBtn');
+const calendarWrap = document.getElementById('calendar');
+
+const openSettingsBtn = document.getElementById('openSettingsBtn');
+const settingsModal = document.getElementById('settingsModal');
+const closeSettings = document.getElementById('closeSettings');
+const passSet = document.getElementById('passSet');
+const savePass = document.getElementById('savePass');
+const unlockBtn = document.getElementById('unlockBtn');
+const adminArea = document.getElementById('adminArea');
+
+const topLink = document.getElementById('topLink');
+const joinLink = document.getElementById('joinLink');
+const chatLink = document.getElementById('chatLink');
+const vipInfoLink = document.getElementById('vipInfoLink');
+const vipInvite = document.getElementById('vipInvite');
+const vipPass = document.getElementById('vipPass');
+const saveLinks = document.getElementById('saveLinks');
+const showAll = document.getElementById('showAll');
+const clearAll = document.getElementById('clearAll');
+const exportAll = document.getElementById('exportAll');
+const downloadAll = document.getElementById('downloadAll');
+const importInput = document.getElementById('importInput');
+const pickImport = document.getElementById('pickImport');
+
+const importInputAdmin = document.getElementById('importInputAdmin');
+const pickImportAdmin = document.getElementById('pickImportAdmin');
+
+// initial UI
+filterDate.value = todayISO();
+dateText.value = todayISO();
+renderLinks();
+renderTipsForDate(filterDate.value);
+renderCalendar();
+
+// events
+openAdd.addEventListener('click', ()=> addForm.classList.toggle('hidden'));
+todayBtn.addEventListener('click', ()=>{ filterDate.value = todayISO(); renderTipsForDate(filterDate.value); });
+filterDate.addEventListener('change', ()=> renderTipsForDate(filterDate.value) );
+addTipBtn.addEventListener('click', addTip);
+
+openSettingsBtn.addEventListener('click', ()=> settingsModal.classList.toggle('hidden') );
+closeSettings.addEventListener('click', ()=> settingsModal.classList.add('hidden') );
+
+savePass.addEventListener('click', ()=>{
+  const p = passSet.value.trim();
+  if(!p){ alert('Enter a passcode to set.'); return; }
+  DATA.passcode = p;
+  saveData(DATA);
+  passSet.value = '';
+  alert('Admin passcode saved locally. Use Unlock to access admin area.');
+});
+
+unlockBtn.addEventListener('click', ()=>{
+  const p = prompt('Enter admin passcode:');
+  if(!p) return;
+  if(DATA.passcode && p === DATA.passcode){
+    adminArea.classList.remove('hidden');
+    // populate fields
+    topLink.value = DATA.links.topJoin || '';
+    joinLink.value = DATA.links.join || '';
+    chatLink.value = DATA.links.chat || '';
+    vipInfoLink.value = DATA.links.vipInfo || '';
+    vipInvite.value = DATA.links.vipInvite || '';
+    vipPass.value = DATA.vipPass || '';
+    alert('Admin unlocked.');
+  } else alert('Wrong passcode.');
+});
+
+saveLinks.addEventListener('click', ()=>{
+  DATA.links = DATA.links || {};
+  DATA.links.topJoin = topLink.value.trim();
+  DATA.links.join = joinLink.value.trim();
+  DATA.links.chat = chatLink.value.trim();
+  DATA.links.vipInfo = vipInfoLink.value.trim();
+  DATA.links.vipInvite = vipInvite.value.trim();
+  DATA.vipPass = vipPass.value.trim();
+  saveData(DATA);
+  renderLinks();
+  alert('Links & VIP pass saved.');
+});
+
+showAll.addEventListener('click', ()=> renderTipsForDate(null));
+clearAll.addEventListener('click', ()=>{
+  if(confirm('Clear ALL stored tips and settings? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    DATA = readData();
+    if(!DATA.tips) DATA.tips = [];
+    saveData(DATA);
+    renderLinks();
+    renderTipsForDate(filterDate.value);
+    renderCalendar();
+    alert('Cleared.');
+  }
+});
+
+exportAll.addEventListener('click', ()=> { exportArea.value = JSON.stringify(DATA, null, 2); alert('Export ready in the box below.'); });
+downloadAll.addEventListener('click', downloadJSON);
+pickImport.addEventListener('click', ()=> importInput.click());
+importInput.addEventListener('change', handleFileImport);
+
+pickImportAdmin.addEventListener('click', ()=> importInputAdmin.click());
+importInputAdmin.addEventListener('change', handleFileImportAdmin);
+
+exportBtn.addEventListener('click', ()=> { exportArea.value = JSON.stringify(DATA, null, 2); alert('Export ready in the box below.'); });
+downloadBtn.addEventListener('click', downloadJSON);
+clearOldBtn.addEventListener('click', clearOlderThan30);
+
+// links rendering
+function renderLinks(){
+  topJoinBtn.href = DATA.links && DATA.links.topJoin ? DATA.links.topJoin : '#';
+  joinBtn.href = DATA.links && DATA.links.join ? DATA.links.join : '#';
+  chatBtn.href = DATA.links && DATA.links.chat ? DATA.links.chat : '#';
+  vipInfoBtn.href = DATA.links && DATA.links.vipInfo ? DATA.links.vipInfo : '#';
+}
+// VIP button handling
+cwbVipBtn.addEventListener('click', handleVipClick);
+function handleVipClick(e){
+  e.preventDefault();
+  const code = prompt('Enter VIP passcode to unlock invite:');
+  if(!code) return;
+  if(DATA.vipPass && code === DATA.vipPass){
+    const invite = DATA.links && DATA.links.vipInvite ? DATA.links.vipInvite : '';
+    if(invite){
+      if(confirm('Passcode accepted. Open invite link now?')) window.open(invite, '_blank');
+      else prompt('VIP invite link (copy):', invite);
+    } else alert('No VIP invite link saved. Set it in Settings.');
+  } else alert('Wrong VIP passcode.');
+}
+
+// Tips functions
+function addTip(){
+  const match = matchText.value.trim();
+  const tip = tipText.value.trim();
+  const odds = oddText.value.trim();
+  const timeVal = timeText.value.trim();
+  const dateVal = dateText.value || todayISO();
+  const status = statusDefault.value || 'pending';
+  if(!match || !tip){
+    alert('Please provide match and tip.');
+    return;
+  }
+  const obj = { id: uid(), date: dateVal, match, tip, odds, time: timeVal, status, createdAt: new Date().toISOString() };
+  DATA.tips = DATA.tips || [];
+  DATA.tips.push(obj);
+  saveData(DATA);
+  matchText.value = tipText.value = oddText.value = timeText.value = '';
+  addForm.classList.add('hidden');
+  renderTipsForDate(filterDate.value);
+  renderCalendar();
+}
+
+function renderTipsForDate(dateISO){
+  tipsList.innerHTML = '';
+  const tips = DATA.tips ? [...DATA.tips] : [];
+  let shown = tips;
+  if(dateISO){
+    shown = tips.filter(t=>t.date === dateISO);
+  }
+  if(dateISO === null){
+    // show all
+  } else {
+    const keep = KEEP_DAYS;
+    const cutoff = (d=>{ const c=new Date(d); c.setDate(c.getDate()-keep); c.setHours(0,0,0,0); return c; })(new Date());
+    shown = shown.filter(t=>{
+      const td = new Date(t.date + 'T00:00:00');
+      return td >= cutoff || t.date === dateISO;
+    });
+  }
+
+  if(shown.length === 0){
+    noTips.style.display = 'block';
+  } else {
+    noTips.style.display = 'none';
+    shown.sort((a,b)=>{
+      if(a.date === b.date){
+        return (a.time||'').localeCompare(b.time||'') || a.createdAt.localeCompare(b.createdAt);
+      }
+      return a.date.localeCompare(b.date);
+    });
+    shown.forEach(renderTipItem);
+  }
+}
+
+function renderTipItem(t){
+  const el = document.createElement('div');
+  el.className = 'item';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const left = document.createElement('div');
+  left.innerHTML = `<div style="font-weight:800">${escapeHtml(t.match)}</div><div class="muted" style="font-size:13px">${t.date} ${t.time ? ' • ' + escapeHtml(t.time) : ''}</div>`;
+  const right = document.createElement('div');
+  const badge = document.createElement('span');
+  badge.className = 'badge ' + (t.status === 'win' ? 'win' : (t.status === 'lost' ? 'lost' : 'pending'));
+  badge.textContent = t.status.toUpperCase();
+  right.appendChild(badge);
+  meta.appendChild(left); meta.appendChild(right);
+  const detail = document.createElement('div');
+  detail.innerHTML = `<div style="margin-top:6px"><strong>${escapeHtml(t.tip)}</strong> ${t.odds ? ' • ' + escapeHtml(t.odds) : ''}</div>`;
+
+  const controls = document.createElement('div');
+  controls.className = 'controls';
+  const bPending = makeTiny('Pending', ()=> updateStatus(t.id,'pending'));
+  const bWin = makeTiny('Win', ()=> updateStatus(t.id,'win'));
+  const bLost = makeTiny('Lost', ()=> updateStatus(t.id,'lost'));
+  const bEdit = makeTiny('Edit', ()=> editTip(t.id));
+  const bDelete = makeTiny('Delete', ()=> deleteTip(t.id));
+  const bCopy = makeTiny('Copy', ()=> copyTipText(t));
+  controls.append(bPending,bWin,bLost,bEdit,bCopy,bDelete);
+
+  el.appendChild(meta);
+  el.appendChild(detail);
+  el.appendChild(controls);
+  tipsList.appendChild(el);
+}
+
+function makeTiny(label,fn){
+  const b = document.createElement('button');
+  b.className = 'tiny';
+  b.textContent = label;
+  b.onclick = fn;
+  return b;
+}
+
+function updateStatus(id, status){
+  const idx = DATA.tips.findIndex(t=>t.id===id);
+  if(idx === -1) return;
+  DATA.tips[idx].status = status;
+  saveData(DATA);
+  renderTipsForDate(filterDate.value);
+  renderCalendar();
+}
+
+function editTip(id){
+  const idx = DATA.tips.findIndex(t=>t.id===id);
+  if(idx === -1) return;
+  const t = DATA.tips[idx];
+  const match = prompt('Match:', t.match);
+  if(match === null) return;
+  const tip = prompt('Tip:', t.tip);
+  const odds = prompt('Odds:', t.odds || '');
+  const dt = prompt('Date (YYYY-MM-DD):', t.date);
+  DATA.tips[idx].match = match;
+  DATA.tips[idx].tip = tip;
+  DATA.tips[idx].odds = odds;
+  DATA.tips[idx].date = dt;
+  saveData(DATA);
+  renderTipsForDate(filterDate.value);
+  renderCalendar();
+}
+
+function deleteTip(id){
+  if(!confirm('Delete this tip?')) return;
+  DATA.tips = DATA.tips.filter(t=>t.id!==id);
+  saveData(DATA);
+  renderTipsForDate(filterDate.value);
+  renderCalendar();
+}
+
+function copyTipText(t){
+  const txt = `${t.date} ${t.time||''} - ${t.match} - ${t.tip} ${t.odds ? '('+t.odds+')' : ''}`;
+  navigator.clipboard?.writeText(txt).then(()=> alert('Copied to clipboard'), ()=> alert('Copy failed. Select and copy manually: ' + txt));
+}
+
+// export / import / download
+function downloadJSON(){
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(DATA, null, 2));
+  const a = document.createElement('a');
+  a.href = dataStr;
+  a.download = 'cwb_tips_export_'+todayISO()+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function handleFileImport(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    try{
+      const obj = JSON.parse(ev.target.result);
+      if(!obj || typeof obj !== 'object') throw new Error('Invalid JSON');
+      DATA = obj;
+      if(!DATA.tips) DATA.tips = [];
+      saveData(DATA);
+      renderLinks();
+      renderTipsForDate(filterDate.value);
+      renderCalendar();
+      alert('Import successful.');
+    }catch(err){ alert('Import failed: ' + err.message); }
+  }
+  reader.readAsText(file);
+}
+function handleFileImportAdmin(e){ handleFileImport(e); }
+
+// clear older than 30 (admin)
+function clearOlderThan30(){
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 30);
+  DATA.tips = (DATA.tips || []).filter(t => new Date(t.date+'T00:00:00') >= cutoff);
+  saveData(DATA);
+  renderTipsForDate(filterDate.value);
+  renderCalendar();
+  alert('Cleared entries older than 30 days.');
+}
+
+// calendar and history helpers
+function renderCalendar(){
+  calendarWrap.innerHTML = '';
+  const arr = [];
+  const today = new Date();
+  for(let i=0;i<KEEP_DAYS;i++){
+    const d = new Date();
+    d.setDate(today.getDate() - (KEEP_DAYS - 1) + i);
+    arr.push(d);
+  }
+  arr.forEach(d=>{
+    const iso = d.toISOString().slice(0,10);
+    const count = (DATA.tips || []).filter(t=>t.date === iso).length;
+    const dayName = d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+    const el = document.createElement('button');
+    el.className = 'calDay tiny';
+    el.textContent = dayName + (count ? ' • ' + count : '');
+    el.onclick = ()=> { filterDate.value = iso; renderTipsForDate(iso); scrollToList(); };
+    calendarWrap.appendChild(el);
+  });
+}
+
+function scrollToList(){ setTimeout(()=> { document.getElementById('tipsList').scrollIntoView({behavior:'smooth'}); },150); }
+
+// small utils
+function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
+function makeId(){ return Math.random().toString(36).slice(2,9); }
+</script>
+</body>
+</html>
